@@ -1,34 +1,27 @@
 #!/bin/bash
-# Wrapper script to generate both FR and EN PDFs
+# Generate both French and English PDFs
 
 set -e
 
-# Colors
-GREEN='\033[0;32m'
-BLUE='\033[0;34m'
-NC='\033[0m'
-
-echo -e "${BLUE}🚀 Generating bilingual PDFs...${NC}"
+echo "🚀 Generating FR and EN PDFs..."
 echo ""
 
 # Check if Jekyll is running
-if ! curl -s --head --request GET "http://127.0.0.1:4000" | grep "200 OK" > /dev/null; then
-    echo -e "${BLUE}Starting Jekyll server...${NC}"
-    ./serve.sh &
-    sleep 5
-fi
-
-# Generate both PDFs using Node.js
-if command -v node &> /dev/null; then
-    node export_pdfs_both.js
-else
-    echo -e "${RED}❌ Node.js is not installed${NC}"
-    echo "Please install Node.js to generate PDFs"
+if ! curl -s --head "http://127.0.0.1:4000" | grep "200 OK" > /dev/null; then
+    echo "❌ Jekyll server is not running"
+    echo "Please start it first: ./serve.sh"
     exit 1
 fi
 
+# Generate PDFs using Node.js
+if ! command -v node &> /dev/null; then
+    echo "❌ Node.js is not installed"
+    exit 1
+fi
+
+node export_pdfs_both.js
+
 echo ""
-echo -e "${GREEN}✅ Done!${NC}"
-echo -e "${GREEN}📄 PDFs generated:${NC}"
-echo -e "  - CV_Loic_Maurin_FR.pdf"
-echo -e "  - CV_Loic_Maurin_EN.pdf"
+echo "✅ Done! PDFs generated:"
+echo "  📄 CV_Loic_Maurin_FR.pdf"
+echo "  📄 CV_Loic_Maurin_EN.pdf"

@@ -4,9 +4,7 @@
   "description": "CV website with professional PDF export",
   "private": true,
   "scripts": {
-    "export:pdf": "node export_pdf.js",
-    "export:both": "node export_pdfs_both.js",
-    "install": "npm install puppeteer"
+    "export": "node export_pdfs_both.js"
   },
   "dependencies": {
     "puppeteer": "^22.15.0"
