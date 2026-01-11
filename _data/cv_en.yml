@@ -65,6 +65,7 @@ education:
     location: Saclay, France
     dates: 2017 - 2021
     details:
+      - "Top-tier French engineering school (Grande École), formerly École Centrale Paris"
       - "Focus: Machine Learning, Deep Learning, Optimization, Physical Modeling, Computational Fluid Dynamics"
       - Top 5% performance at French national engineering school entrance exams
       - "Coursework: Advanced Mathematics, Statistics, Numerical Methods, Computer Science, AI"
@@ -76,61 +77,45 @@ education:
     details:
       - Teaching advanced data assimilation techniques for graduate-level HPC program
 
+  - degree: Preparatory Classes for Engineering Schools - PCSI / PSI*
+    school: Lycée aux Lazaristes
+    location: Lyon, France
+    dates: 2015 - 2017
+    details:
+      - "Mathematics, Physics, Engineering Sciences"
+      - "Intensive preparation for competitive entrance exams to top French engineering schools"
+
 skills:
   ml_ai:
-    - JAX (expert)
-    - PyTorch
-    - TensorFlow
-    - scikit-learn
-    - Neural Networks
-    - Bayesian Optimization
-    - Stochastic Filtering
-    - Data Assimilation
+    title: "Machine Learning & Artificial Intelligence"
+    items: "JAX (expert), PyTorch, TensorFlow, scikit-learn, Deep Learning, Bayesian Optimization, Kalman Filtering, Data Assimilation, Neural Networks"
 
   hpc:
-    - GPU Computing (CUDA)
-    - GT4Py
-    - DaCe
-    - Distributed Computing
-    - Performance Optimization
-    - Parallel Programming
-    - HPC Clusters
+    title: "High-Performance Computing (HPC)"
+    items: "GPU Computing (CUDA), GT4Py, DaCe, Distributed Computing, Performance Optimization, Numerical Methods, HPC Clusters, Linux"
 
   programming:
-    - Python (expert - 5+ years)
-    - C/C++
-    - SQL
-    - Bash
-    - Docker
-    - Git
-    - Linux
-    - CI/CD
-    - Airflow
-    - DevOps
+    title: "Development & DevOps"
+    items: "Python (expert, 5+ years), C/C++, SQL, Bash, Docker, Git, CI/CD, Airflow, DevOps"
 
   data_viz:
-    - Grafana
-    - PowerBI
-    - ELK Stack
-    - Matplotlib
-    - Data Pipelines
-    - ETL
+    title: "Data & Visualization"
+    items: "Grafana, PowerBI, ELK Stack, Matplotlib, ETL, Real-time Data Pipelines, Big Data"
 
   cloud:
-    - AWS (Certified Cloud Practitioner)
-    - Cloud Architecture
-
-certifications:
-  - name: AWS Certified Cloud Practitioner
-    year: 2024
+    title: "Cloud & Infrastructure"
+    items: "AWS (Certified Cloud Practitioner), Azure, Docker, High-Availability Systems"
 
 languages:
   - name: French
     level: Native
+    flag: "🇫🇷"
   - name: English
     level: Proficient (Professional working proficiency)
+    flag: "🇬🇧"
   - name: German
     level: Proficient (Professional working proficiency)
+    flag: "🇩🇪"
 
 interests:
   - "Sports: Trail running, cycling, alpine skiing"

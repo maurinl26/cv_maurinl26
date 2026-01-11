@@ -60,6 +60,16 @@ experience:
       - "Technologies : Python, Analyse statistique, Machine Learning, Manufacturing Analytics"
 
 education:
+  - degree: Diplôme d'Ingénieur - Spécialisation Intelligence Artificielle et Informatique
+    school: CentraleSupélec, Université Paris-Saclay
+    location: Gif-sur-Yvette, France
+    dates: 2017 - 2021
+    details:
+      - "Grande École d'ingénieurs (Top 3 national), ex École Centrale Paris"
+      - "Formation généraliste (2 ans) : mathématiques, physique, modélisation numérique, mécanique des fluides (CFD)"
+      - "Spécialisation (1 an) : Machine Learning, Deep Learning, Optimisation, Informatique"
+      - "Admission sur concours : Top 5% national aux concours des Grandes Écoles d'ingénieurs"
+
   - degree: Chargé de cours - Filtrage Stochastique et Assimilation de Données
     school: ENSEEIHT / ENM, Master 2 HPC-Big Data
     location: Toulouse, France
@@ -68,15 +78,6 @@ education:
       - "Cours magistral : Filtrage Stochastique et Assimilation de Données"
       - "Niveau : Bac+5, formation d'excellence en calcul haute performance"
       - "Public : Étudiants ingénieurs spécialisés en HPC et Big Data"
-
-  - degree: Diplôme d'Ingénieur - Spécialisation Intelligence Artificielle et Informatique
-    school: CentraleSupélec (ex École Centrale Paris)
-    location: Gif-sur-Yvette, France
-    dates: 2017 - 2021
-    details:
-      - "Formation généraliste (2 ans) : mathématiques, physique, modélisation numérique, mécanique des fluides (CFD)"
-      - "Spécialisation (1 an) : Machine Learning, Deep Learning, Optimisation, Informatique"
-      - "Admission sur concours : Top 5% national aux concours des Grandes Écoles"
 
   - degree: Classes Préparatoires aux Grandes Écoles - Filière PCSI / PSI*
     school: Lycée aux Lazaristes
@@ -107,20 +108,18 @@ skills:
     title: "Cloud & Infrastructure"
     items: "AWS (certifié Cloud Practitioner), Azure, Docker, Systèmes haute disponibilité"
 
-certifications:
-  - title: "AWS Certified Cloud Practitioner"
-    issuer: "Amazon Web Services"
-    date: "2023"
-
 languages:
   - name: "Français"
     level: "Langue maternelle"
+    flag: "🇫🇷"
 
   - name: "Anglais"
     level: "Courant (niveau professionnel)"
+    flag: "🇬🇧"
 
   - name: "Allemand"
     level: "Courant (niveau professionnel)"
+    flag: "🇩🇪"
 
 interests:
   - "Sports : Trail running, cyclisme, ski de randonnée, canyoning"

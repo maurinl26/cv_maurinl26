@@ -4,8 +4,10 @@ title: CV
 lang: fr
 ---
 <div class="lang-switcher no-print">
-    <button class="lang-btn active" data-lang="fr" onclick="switchLanguage('fr')">🇫🇷 FR</button>
-    <button class="lang-btn" data-lang="en" onclick="switchLanguage('en')">🇬🇧 EN</button>
+    <button class="lang-toggle" onclick="toggleLanguage()">
+        <span class="lang-flag">🇬🇧</span>
+        <span class="lang-label">EN</span>
+    </button>
 </div>
 
 <header class="cv-header">
@@ -17,7 +19,7 @@ lang: fr
             <div class="contact">
                 <span>{{ site.location }}</span>
                 <span>{{ site.email }} | {{ site.phone }}</span>
-                <span><a href="https://{{ site.linkedin }}">LinkedIn</a></span>
+                <span><a href="https://{{ site.linkedin }}">LinkedIn</a> | <a href="https://github.com/{{ site.github }}">GitHub</a></span>
             </div>
         </div>
     </div>
@@ -81,28 +83,13 @@ lang: fr
     </div>
 </section>
 
-{% if site.data.cv_fr.certifications %}
-<section class="certifications">
-    <h2 data-lang-key="certifications">{{ site.data.translations.fr.certifications }}</h2>
-    <div id="certifications-content">
-        {% for cert in site.data.cv_fr.certifications %}
-        <article>
-            <h3>{{ cert.title }}</h3>
-            <span class="company">{{ cert.issuer }}</span>
-            <span class="dates">{{ cert.date }}</span>
-        </article>
-        {% endfor %}
-    </div>
-</section>
-{% endif %}
-
 <section class="languages">
     <h2 data-lang-key="languages">{{ site.data.translations.fr.languages }}</h2>
-    <div class="languages-list" id="languages-content">
+    <ul class="languages-list" id="languages-content">
         {% for lang in site.data.cv_fr.languages %}
-        <span>{{ lang.name }}: {{ lang.level }}</span>
+        <li><span class="lang-flag-icon">{{ lang.flag }}</span> <strong>{{ lang.name }}:</strong> {{ lang.level }}</li>
         {% endfor %}
-    </div>
+    </ul>
 </section>
 
 {% if site.data.cv_fr.interests %}
@@ -155,6 +142,11 @@ lang: fr
 
     let currentLang = 'fr';
 
+    function toggleLanguage() {
+        const newLang = currentLang === 'fr' ? 'en' : 'fr';
+        switchLanguage(newLang);
+    }
+
     function switchLanguage(lang) {
         if (lang === currentLang) return;
         currentLang = lang;
@@ -186,9 +178,6 @@ lang: fr
         // Update skills
         updateSkills(lang);
 
-        // Update certifications
-        updateCertifications(lang);
-
         // Update languages
         updateLanguages(lang);
 
@@ -198,10 +187,19 @@ lang: fr
         // Update achievements
         updateAchievements(lang);
 
-        // Update active language button
-        document.querySelectorAll('.lang-btn').forEach(btn => {
-            btn.classList.toggle('active', btn.dataset.lang === lang);
-        });
+        // Update toggle button to show the other language
+        const toggleBtn = document.querySelector('.lang-toggle');
+        if (toggleBtn) {
+            const flag = toggleBtn.querySelector('.lang-flag');
+            const label = toggleBtn.querySelector('.lang-label');
+            if (lang === 'fr') {
+                flag.textContent = '🇬🇧';
+                label.textContent = 'EN';
+            } else {
+                flag.textContent = '🇫🇷';
+                label.textContent = 'FR';
+            }
+        }
 
         // Update PDF download link
         const pdfLink = document.getElementById('download-pdf-link');
@@ -263,25 +261,12 @@ lang: fr
         `).join('');
     }
 
-    function updateCertifications(lang) {
-        const container = document.getElementById('certifications-content');
-        if (!container) return;
-
-        container.innerHTML = cvData[lang].certifications.map(cert => `
-            <article>
-                <h3>${cert.title}</h3>
-                <span class="company">${cert.issuer}</span>
-                <span class="dates">${cert.date}</span>
-            </article>
-        `).join('');
-    }
-
     function updateLanguages(lang) {
         const container = document.getElementById('languages-content');
         if (!container) return;
 
         container.innerHTML = cvData[lang].languages.map(l =>
-            `<span>${l.name}: ${l.level}</span>`
+            `<li><span class="lang-flag-icon">${l.flag}</span> <strong>${l.name}:</strong> ${l.level}</li>`
         ).join('');
     }
 
