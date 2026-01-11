@@ -1,0 +1,23 @@
+# _config.yml
+title: CV - Loïc Maurin
+baseurl: ""
+markdown: kramdown
+plugins:
+  - jekyll-feed
+
+# Language settings
+default_lang: fr
+languages:
+  - fr
+  - en
+
+# Données personnelles
+name: Loïc Maurin
+title:
+  fr: Ingénieur de Recherche | Spécialiste HPC & Machine Learning
+  en: Research Engineer | HPC & Machine Learning Specialist
+email: maurin.loic.ac@gmail.com
+phone: +33 (0)6 19 64 78 81
+location: 5 rue Camille Muffat, 31100 Toulouse, France
+linkedin: linkedin.com/in/loïc-maurin
+github: maurinl26

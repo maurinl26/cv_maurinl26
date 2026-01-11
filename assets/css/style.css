@@ -1,0 +1,152 @@
+/* assets/css/style.css */
+:root {
+    --primary: #2c3e50;
+    --accent: #3498db;
+    --text: #333;
+    --light: #7f8c8d;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    line-height: 1.6;
+    color: var(--text);
+    max-width: 850px;
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+.cv-header {
+    text-align: center;
+    margin-bottom: 2rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 2px solid var(--primary);
+}
+
+.cv-header h1 {
+    font-size: 2.5rem;
+    color: var(--primary);
+    margin-bottom: 0.25rem;
+}
+
+.cv-header .title {
+    font-size: 1.2rem;
+    color: var(--accent);
+    margin-bottom: 0.75rem;
+}
+
+.contact {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    font-size: 0.9rem;
+    color: var(--light);
+}
+
+.contact a {
+    color: var(--accent);
+    text-decoration: none;
+}
+
+.contact a:hover {
+    text-decoration: underline;
+}
+
+section {
+    margin-bottom: 1.75rem;
+}
+
+h2 {
+    font-size: 1.3rem;
+    color: var(--primary);
+    border-bottom: 1px solid #ddd;
+    padding-bottom: 0.3rem;
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.experience article,
+.education article {
+    margin-bottom: 1.25rem;
+}
+
+.job-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.5rem 1rem;
+    margin-bottom: 0.5rem;
+}
+
+.job-header h3 {
+    font-size: 1.1rem;
+    color: var(--text);
+}
+
+.company,
+.school {
+    color: var(--accent);
+    font-weight: 500;
+}
+
+.dates {
+    color: var(--light);
+    font-size: 0.9rem;
+    margin-left: auto;
+}
+
+ul {
+    margin-left: 1.25rem;
+    color: #555;
+}
+
+li {
+    margin-bottom: 0.25rem;
+}
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+}
+
+.skills-grid h4 {
+    color: var(--primary);
+    font-size: 0.95rem;
+    margin-bottom: 0.25rem;
+}
+
+.skills-grid p {
+    font-size: 0.9rem;
+    color: #555;
+}
+
+.summary p {
+    font-style: italic;
+    color: #555;
+    text-align: center;
+}
+
+.print-btn {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    padding: 0.75rem 1.25rem;
+    background: var(--accent);
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.95rem;
+}
+
+.print-btn:hover {
+    background: #2980b9;
+}

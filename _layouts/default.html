@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ page.title }} - {{ site.name }}</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+
+        .cv-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+        }
+
+        .header-content {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .profile-photo {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            flex-shrink: 0;
+        }
+
+        .header-text {
+            flex: 1;
+            text-align: left;
+        }
+
+        .cv-header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .cv-header .title {
+            font-size: 1.3em;
+            margin-bottom: 20px;
+            opacity: 0.95;
+        }
+
+        .contact {
+            display: flex;
+            justify-content: flex-start;
+            flex-wrap: wrap;
+            gap: 20px;
+            font-size: 0.95em;
+        }
+
+        .contact span {
+            white-space: nowrap;
+        }
+
+        .contact a {
+            color: white;
+            text-decoration: none;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.5);
+            transition: border-color 0.3s;
+        }
+
+        .contact a:hover {
+            border-color: white;
+        }
+
+        section {
+            background: white;
+            padding: 30px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        h2 {
+            color: #667eea;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+        }
+
+        h3 {
+            color: #333;
+            font-size: 1.3em;
+            margin-bottom: 5px;
+        }
+
+        h4 {
+            color: #667eea;
+            font-size: 1.1em;
+            margin-bottom: 8px;
+            margin-top: 15px;
+        }
+
+        article {
+            margin-bottom: 25px;
+        }
+
+        .job-header {
+            margin-bottom: 10px;
+        }
+
+        .company {
+            color: #666;
+            font-style: italic;
+            margin-right: 15px;
+        }
+
+        .dates {
+            color: #888;
+            font-size: 0.9em;
+        }
+
+        ul {
+            margin-left: 20px;
+            margin-top: 10px;
+        }
+
+        li {
+            margin-bottom: 8px;
+            line-height: 1.5;
+        }
+
+        .summary p {
+            font-size: 1.1em;
+            line-height: 1.8;
+            color: #555;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+        }
+
+        .skills-grid div {
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 5px;
+            border-left: 4px solid #667eea;
+        }
+
+        .skills-grid p {
+            color: #555;
+            line-height: 1.8;
+        }
+
+        .languages-list {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .languages-list span {
+            font-size: 1.05em;
+        }
+
+        .action-buttons {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            z-index: 1000;
+        }
+
+        .download-btn, .print-btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 15px 25px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1em;
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+            transition: all 0.3s;
+            text-decoration: none;
+            text-align: center;
+            display: block;
+        }
+
+        .download-btn {
+            background: #764ba2;
+        }
+
+        .download-btn:hover, .print-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(102, 126, 234, 0.5);
+        }
+
+        .download-btn:hover {
+            background: #5a3880;
+        }
+
+        .print-btn:hover {
+            background: #5568d3;
+        }
+
+        .lang-switcher {
+            position: fixed;
+            top: 30px;
+            right: 30px;
+            display: flex;
+            gap: 10px;
+            z-index: 1000;
+        }
+
+        .lang-btn {
+            background: white;
+            color: #667eea;
+            border: 2px solid #667eea;
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.9em;
+            font-weight: 600;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+
+        .lang-btn:hover {
+            background: #667eea;
+            color: white;
+        }
+
+        .lang-btn.active {
+            background: #667eea;
+            color: white;
+        }
+
+        @media print {
+            @page {
+                margin: 1.5cm;
+                size: A4;
+            }
+
+            body {
+                background: white;
+                max-width: 100%;
+                padding: 0;
+                margin: 0;
+                font-size: 11pt;
+                line-height: 1.4;
+            }
+
+            .cv-header {
+                background: white;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+                padding: 0;
+                margin-bottom: 12px;
+            }
+
+            .cv-header h1 {
+                font-size: 1.6em;
+                margin-bottom: 3px;
+                color: #667eea;
+            }
+
+            .cv-header .title {
+                font-size: 0.95em;
+                margin-bottom: 8px;
+                color: #555;
+            }
+
+            .profile-photo {
+                width: 100px;
+                height: 100px;
+                border: 3px solid #667eea;
+                flex-shrink: 0;
+                display: block;
+            }
+
+            .header-content {
+                display: flex !important;
+                flex-direction: row !important;
+                gap: 15px;
+                align-items: center;
+                width: 100%;
+            }
+
+            .header-text {
+                flex: 1;
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                border: 2px solid #667eea;
+                padding: 12px 15px;
+                border-radius: 5px;
+                background: white;
+            }
+
+            .contact {
+                font-size: 0.8em;
+                gap: 8px;
+                color: #555;
+            }
+
+            .contact span {
+                display: inline-block;
+            }
+
+            section {
+                box-shadow: none;
+                page-break-inside: avoid;
+                padding: 8px 0;
+                margin-bottom: 6px;
+            }
+
+            .summary {
+                background: #f8f9fa;
+                border-left: 4px solid #667eea;
+                padding: 10px 12px;
+                margin-bottom: 12px;
+                page-break-after: avoid;
+            }
+
+            .summary p {
+                font-size: 0.9em;
+                line-height: 1.4;
+                margin: 0;
+                color: #333;
+            }
+
+            h2 {
+                font-size: 1.25em;
+                margin-bottom: 6px;
+                margin-top: 12px;
+                padding-bottom: 3px;
+                border-bottom: 2px solid #667eea;
+                color: #667eea;
+                page-break-after: avoid;
+            }
+
+            h3 {
+                font-size: 1.05em;
+                margin-bottom: 2px;
+                color: #333;
+            }
+
+            h4 {
+                font-size: 0.9em;
+                margin-bottom: 4px;
+                margin-top: 6px;
+                color: #667eea;
+                font-weight: 600;
+            }
+
+            article {
+                margin-bottom: 10px;
+                page-break-inside: avoid;
+            }
+
+            ul {
+                margin-left: 16px;
+                margin-top: 4px;
+                margin-bottom: 4px;
+            }
+
+            li {
+                margin-bottom: 1px;
+                font-size: 0.85em;
+                line-height: 1.3;
+            }
+
+            .job-header {
+                margin-bottom: 3px;
+                page-break-after: avoid;
+            }
+
+            .job-header h3 {
+                display: inline;
+                margin-right: 8px;
+                font-size: 1.05em;
+            }
+
+            .job-header .company {
+                display: inline;
+                margin-right: 8px;
+                font-size: 0.88em;
+                color: #666;
+            }
+
+            .job-header .dates {
+                display: inline;
+                font-size: 0.82em;
+                color: #888;
+            }
+
+            .company {
+                font-size: 0.88em;
+            }
+
+            .dates {
+                font-size: 0.82em;
+            }
+
+            .skills-grid {
+                gap: 6px;
+            }
+
+            .skills-grid div {
+                padding: 6px 10px;
+                background: #f8f9fa;
+                border-left: 3px solid #667eea;
+            }
+
+            .skills-grid p {
+                font-size: 0.82em;
+                line-height: 1.35;
+                margin: 0;
+            }
+
+            .languages-list {
+                gap: 12px;
+            }
+
+            .languages-list span {
+                font-size: 0.85em;
+            }
+
+            .certifications, .languages, .interests, .achievements {
+                page-break-inside: avoid;
+            }
+
+            .certifications article,
+            .interests ul,
+            .achievements ul {
+                margin-bottom: 4px;
+            }
+
+            .interests li,
+            .achievements li {
+                font-size: 0.85em;
+                line-height: 1.3;
+                margin-bottom: 2px;
+            }
+
+            .no-print, .lang-switcher {
+                display: none;
+            }
+
+            /* Permettre une rupture entre expérience et education si besoin */
+            .experience {
+                page-break-after: auto;
+            }
+
+            /* Empêcher le saut de page entre summary et experience */
+            .summary {
+                page-break-after: avoid;
+            }
+
+            .summary + .experience h2 {
+                margin-top: 8px;
+            }
+
+            /* Cache la ligne Technologies pour gagner de l'espace */
+            .experience ul li:last-child {
+                display: none;
+            }
+
+            /* Optimisation pour les détails de formation */
+            .education article ul li {
+                font-size: 0.82em;
+                margin-bottom: 1px;
+                line-height: 1.3;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .header-text {
+                text-align: center;
+            }
+
+            .cv-header h1 {
+                font-size: 2em;
+            }
+
+            .contact {
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                gap: 10px;
+            }
+
+            .profile-photo {
+                width: 120px;
+                height: 120px;
+            }
+
+            .action-buttons {
+                bottom: 15px;
+                right: 15px;
+                gap: 8px;
+            }
+
+            .download-btn, .print-btn {
+                padding: 12px 20px;
+                font-size: 0.9em;
+            }
+        }
+    </style>
+</head>
+<body>
+    {{ content }}
+</body>
+</html>
